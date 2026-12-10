@@ -1,0 +1,43 @@
+{
+  "platnost_od": "2026-12-07",
+  "nazev": "Týden 7.–11. 12.",
+  "obchod": "Rohlík",
+  "osob": 4,
+  "poznamka": "Ceny pro Brno, akce platí do 14. 12. 2026.",
+  "jidla": [
+    { "den": "Po", "nazev": "Pečené kuře s batáty a bramborem", "postup": "Celé kuře osol, potři česnekem a olejem. Kolem něj dej batáty a polovinu brambor na měsíčky. Peč 75 min při 190 °C. K tomu římský salát." },
+    { "den": "Út", "nazev": "Špagety s cherry rajčaty a česnekem", "postup": "Na pánvi orestuj česnek, přidej jedno balení cherry rajčat a nech je 10 min rozpadnout. Smíchej se špagetami a posyp parmazánem." },
+    { "den": "St", "nazev": "Uzená kuřecí stehna s bramborem a zelím", "postup": "Stehna ohřej v troubě 20 min. Zbytek brambor uvař. Kysané zelí podus s cibulí 15 min." },
+    { "den": "Čt", "nazev": "Zapečené penne se šunkou", "postup": "Uvařené penne smíchej s nakrájenou šunkou, 4 vejci, smetanou a polovinou eidamu. Zbytek eidamu navrch a zapékej 25 min při 200 °C." },
+    { "den": "Pá", "nazev": "Krůtí burgery", "postup": "Burgery opeč na pánvi 4 min z každé strany. Do bulky dej salát, plátky cherry rajčat a cibuli." }
+  ],
+  "seznam": [
+    { "kategorie": "Maso", "polozky": [
+      { "nazev": "Vodňanské Zlaté kuře 1,4 kg", "cena": 169.90, "akce": true },
+      { "nazev": "Vaigl Uzená kuřecí stehna 2 ks, 2×", "cena": 111.02, "akce": true },
+      { "nazev": "Amadori Krůtí burger 2 ks, 2×", "cena": 99.80, "akce": true },
+      { "nazev": "Chodura Dušená šunka 100 g, 2×", "cena": 59.80, "akce": true }
+    ]},
+    { "kategorie": "Ovoce a zelenina", "polozky": [
+      { "nazev": "České batáty 500 g, 2×", "cena": 79.80, "akce": true },
+      { "nazev": "Cherry rajčata 500 g, 2×", "cena": 119.80, "akce": true },
+      { "nazev": "Salát římský, 2×", "cena": 59.80, "akce": true },
+      { "nazev": "Brambory přílohové 2 kg", "cena": 46.90 },
+      { "nazev": "Cibule žlutá 1 kg", "cena": 24.90 },
+      { "nazev": "Česnek, 2 ks", "cena": 22.08 }
+    ]},
+    { "kategorie": "Mléčné a vejce", "polozky": [
+      { "nazev": "Vejce M 10 ks", "cena": 49.90 },
+      { "nazev": "Smetana na vaření 12 % 500 ml", "cena": 29.61 },
+      { "nazev": "Eidam 30 % 250 g", "cena": 40.41 },
+      { "nazev": "Parmezán strouhaný 60 g", "cena": 69.90 }
+    ]},
+    { "kategorie": "Trvanlivé a pečivo", "polozky": [
+      { "nazev": "Spaghetti 500 g", "cena": 14.31 },
+      { "nazev": "Penne 500 g", "cena": 14.31 },
+      { "nazev": "Kysané zelí 500 g", "cena": 40.50 },
+      { "nazev": "Hamburgerová bulka se sezamem, 4×", "cena": 84.64 }
+    ]}
+  ],
+  "doma": "olej, sůl, pepř, koření"
+}

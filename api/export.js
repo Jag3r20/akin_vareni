@@ -1,6 +1,6 @@
-import { list, get } from '@vercel/blob';
+import { vsechnyPrihlasky } from '../lib/spolecne.js';
 
-const SLOUPCE = ['cas', 'jmeno', 'kontakt', 'osob', 'obchod', 'nejite', 'utrata'];
+const SLOUPCE = ['cas', 'jmeno', 'email', 'telefon', 'osob', 'obchod', 'nejite', 'utrata', 'odhlaseno', 'odeslane_plany', 'kontakt'];
 
 export default async function handler(req, res) {
   const klic = process.env.ADMIN_KEY;
@@ -8,22 +8,10 @@ export default async function handler(req, res) {
     return res.status(401).send('Neplatný klíč.');
   }
 
-  const zaznamy = [];
-  let cursor;
-  do {
-    const vysledek = await list({ prefix: 'prihlasky/', cursor, limit: 1000 });
-    for (const blob of vysledek.blobs) {
-      const soubor = await get(blob.pathname, { access: 'private' });
-      if (soubor && soubor.statusCode === 200) {
-        try { zaznamy.push(JSON.parse(await new Response(soubor.stream).text())); } catch {}
-      }
-    }
-    cursor = vysledek.hasMore ? vysledek.cursor : undefined;
-  } while (cursor);
-
+  const zaznamy = await vsechnyPrihlasky();
   zaznamy.sort((a, b) => String(a.cas).localeCompare(String(b.cas)));
 
-  const bunka = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const bunka = (v) => `"${String(Array.isArray(v) ? v.join(', ') : (v ?? '')).replace(/"/g, '""')}"`;
   const radky = [SLOUPCE.join(';'), ...zaznamy.map((z) => SLOUPCE.map((s) => bunka(z[s])).join(';'))];
 
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');

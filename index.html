@@ -85,6 +85,13 @@ label.consent input{width:22px;min-height:22px;height:22px;flex:0 0 22px;margin:
 .thanks h3{margin:0;font-size:40px;line-height:1}
 .thanks p{margin:0;font-size:18px;line-height:1.5}
 form.done .fields{display:none}form.done .thanks{display:flex}
+dialog#test-dialog{max-width:520px;width:calc(100% - 32px);border:3px solid var(--ink);border-radius:8px;box-shadow:8px 8px 0 var(--ink);padding:32px 28px 28px;background:#fff;color:var(--ink);overflow:visible}
+dialog#test-dialog::backdrop{background:rgba(42,33,28,.72)}
+#test-dialog h2{margin:0 0 12px;font-size:36px;line-height:1}
+#test-dialog p{margin:0 0 12px;font-size:16px;line-height:1.5}
+#test-dialog ul{margin:0 0 22px;padding-left:20px;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+#test-dialog .btn{width:100%;border:3px solid var(--ink)}
+.dlg-sticker{position:absolute;top:-20px;right:18px;background:var(--yellow);border:3px solid var(--ink);font-size:20px;padding:4px 12px;border-radius:4px;transform:rotate(-6deg);text-transform:uppercase}
 .faq{background:var(--brown);color:var(--paper)}
 .faq-inner{padding-top:80px;padding-bottom:80px;display:flex;flex-wrap:wrap;gap:48px}
 .faq h2{flex:1 1 300px;color:#fff}
@@ -185,21 +192,22 @@ footer .cond{font-size:22px;color:#fff;text-transform:uppercase}
       <div class="fields" style="display:flex;flex-direction:column;gap:18px">
         <div class="grid2">
           <label>Jméno<input name="jmeno" type="text" autocomplete="given-name" required maxlength="80" placeholder="Jana"></label>
-          <label>E-mail nebo telefon<input name="kontakt" type="text" autocomplete="email" required maxlength="120" placeholder="jana@email.cz"></label>
+          <label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder="jana@email.cz"></label>
           <label>Kolik vás doma je<select name="osob"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5 a víc</option></select></label>
           <label>Kde nakupuješ<select name="obchod"><option>Lidl</option><option>Kaufland</option><option>Albert</option><option>Rohlík</option><option>Jinde</option></select></label>
         </div>
         <label>Co nejíte<input name="nejite" type="text" maxlength="300" placeholder="např. ryby, houby, nic"></label>
         <label>Kolik týdně utratíte za jídlo<select name="utrata"><option>do 1 500 Kč</option><option>1 500–2 500 Kč</option><option>2 500–3 500 Kč</option><option>víc než 3 500 Kč</option><option>Nevím</option></select></label>
         <div class="hp" aria-hidden="true"><label>Web<input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label>Telefon <span style="font-weight:400;color:#6B6560">(nepovinné, pro WhatsApp)</span><input name="telefon" type="tel" autocomplete="tel" maxlength="30" placeholder="+420 …"></label>
         <label class="consent"><input name="souhlas" type="checkbox" required><span>Souhlasím, že moje údaje použiješ jen pro posílání plánu a kontakt během pilotu. Po skončení je smažeš.</span></label>
         <p class="form-error" id="err" role="alert"></p>
         <button class="btn btn-red" type="submit" id="submit" style="min-height:56px;font-size:18px;border:3px solid var(--ink)">Chci 4 týdny zdarma</button>
-        <span class="form-note">Ozvu se ti před prvním pátkem.</span>
+        <span class="form-note">Ukázkový plán ti hned pošlu na e-mail.</span>
       </div>
       <div class="thanks" role="status">
         <h3 class="cond">Díky, jsi uvnitř!</h3>
-        <p>Před prvním pátkem se ti ozvu a domluvíme detaily. Mezitím nic dělat nemusíš.</p>
+        <p id="thanks-text">Ukázkový plán už ti letí do e-mailu. Pravidelné plány začnou chodit v pátek 8. 1. 2027.</p>
       </div>
     </form>
   </section>
@@ -222,6 +230,18 @@ footer .cond{font-size:22px;color:#fff;text-transform:uppercase}
   </div>
 </section>
 
+<dialog id="test-dialog" aria-labelledby="dlg-title">
+  <div class="dlg-sticker cond" aria-hidden="true">Test!</div>
+  <h2 id="dlg-title" class="cond">Díky! Jen ať víš, do čeho jdeš</h2>
+  <p><b>Akční vaření je zatím testovací provoz.</b> Ještě to není hotová služba ani aplikace. Ověřuju, jestli plány z akcí lidem opravdu ušetří čas a peníze.</p>
+  <ul>
+    <li id="dlg-email">Ukázkový plán na tento týden jsem ti právě poslal na e-mail.</li>
+    <li>Pravidelně ti plán přijde <b>každý pátek od 8. 1. 2027</b>, 4 týdny zdarma.</li>
+    <li>Plány i ceny připravuju ručně. Když najdeš chybu nebo ti něco nesedí, odpověz na e-mail. Přesně o to mi jde.</li>
+    <li>Odhlásit se můžeš kdykoli jedním klikem v patičce každého e-mailu.</li>
+  </ul>
+  <button class="btn btn-red" id="dlg-ok" type="button">Rozumím</button>
+</dialog>
 <script>
 (function () {
   var form = document.getElementById('form');
@@ -231,10 +251,11 @@ footer .cond{font-size:22px;color:#fff;text-transform:uppercase}
     e.preventDefault();
     err.textContent = '';
     var f = form.elements;
-    if (!f.jmeno.value.trim() || !f.kontakt.value.trim()) { err.textContent = 'Vyplň jméno a e-mail nebo telefon.'; return; }
+    if (!f.jmeno.value.trim()) { err.textContent = 'Vyplň prosím jméno.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) { err.textContent = 'Zkontroluj prosím e-mail.'; return; }
     if (!f.souhlas.checked) { err.textContent = 'Potvrď prosím souhlas se zpracováním údajů.'; return; }
     var data = {
-      jmeno: f.jmeno.value, kontakt: f.kontakt.value, osob: f.osob.value, obchod: f.obchod.value,
+      jmeno: f.jmeno.value, email: f.email.value, telefon: f.telefon.value, osob: f.osob.value, obchod: f.obchod.value,
       nejite: f.nejite.value, utrata: f.utrata.value, web: f.web.value, souhlas: f.souhlas.checked
     };
     btn.disabled = true; btn.textContent = 'Odesílám…';
@@ -243,11 +264,25 @@ footer .cond{font-size:22px;color:#fff;text-transform:uppercase}
       var j = await r.json().catch(function () { return {}; });
       if (!r.ok || !j.ok) throw new Error(j.error || 'Nepodařilo se odeslat.');
       form.classList.add('done');
+      ukazDialog(j.emailOdeslan !== false, f.email.value.trim());
     } catch (x) {
       err.textContent = x.message || 'Nepodařilo se odeslat. Zkus to prosím znovu.';
       btn.disabled = false; btn.textContent = 'Chci 4 týdny zdarma';
     }
   });
+
+  var dlg = document.getElementById('test-dialog');
+  function ukazDialog(odeslano, email) {
+    document.getElementById('dlg-email').textContent = odeslano
+      ? 'Ukázkový plán na tento týden jsem ti právě poslal na ' + email + '. Když ho nevidíš, mrkni do spamu nebo do záložky Promo akce.'
+      : 'Přihláška je uložená, jen se nepovedlo hned odeslat e-mail. Pošlu ti ukázkový plán ručně.';
+    if (!odeslano) document.getElementById('thanks-text').textContent = 'Přihláška je uložená. Ukázkový plán ti pošlu ručně.';
+    if (dlg && typeof dlg.showModal === 'function') { dlg.showModal(); document.getElementById('dlg-ok').focus(); }
+  }
+  if (dlg) {
+    document.getElementById('dlg-ok').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  }
 })();
 </script>
 </body>

@@ -1,32 +1,37 @@
 # Akční vaření – landing page na validaci
 
-Statická stránka + 2 serverless funkce na Vercelu. Přihlášky se ukládají do Vercel Blob (soukromé úložiště). Bez domény, běží na `nazev-projektu.vercel.app`.
+Statická stránka + serverless funkce na Vercelu. Přihlášky se ukládají do Vercel Blob (soukromé úložiště), e-maily odcházejí přes Gmail. Běží na `akcnivareni.vercel.app`.
 
-## Co je uvnitř
+## Jak to funguje
 
-- `index.html` – celá stránka (HTML + CSS + JS v jednom souboru)
-- `api/prihlaska.js` – přijme formulář a uloží přihlášku jako JSON do Blobu
-- `api/export.js` – stáhne všechny přihlášky jako CSV pro Excel (chráněné klíčem)
-- `package.json` – jediná závislost `@vercel/blob`
+1. Člověk vyplní formulář → `/api/prihlaska` uloží přihlášku a **hned mu pošle nejnovější plán** ze složky `plany/`.
+2. Na webu vyskočí okno, že jde o testovací provoz.
+3. **Každý pátek v 7:00** spustí Vercel Cron `/api/rozeslat` a ten pošle nejnovější plán všem přihlášeným, kteří ho ještě nedostali. Pravidelné rozesílání začíná **8. 1. 2027** (proměnná `ROZESILANI_OD`), do té doby cron nic neposílá.
+4. Každý e-mail má odkaz na odhlášení (`/api/odhlasit`).
+5. Export všech přihlášek do CSV: `/api/export?key=ADMIN_KEY`.
 
-## Nasazení (cca 10 minut)
+## Nastavení (jednorázově)
 
-1. **Účet:** zaregistruj se na vercel.com (plán Hobby, zdarma).
-2. **Projekt:** nahraj složku do nového GitHub repa a na Vercelu dej *Add New → Project → Import*. Framework nech „Other“ a nic nenastavuj.
-   Bez GitHubu: ve složce spusť `npx vercel` a pak `npx vercel --prod`.
-3. **Úložiště:** v projektu otevři *Storage → Create → Blob*, zvol **Private** a připoj ho k projektu. Proměnná `BLOB_READ_WRITE_TOKEN` se nastaví sama.
-4. **Klíč pro export:** *Settings → Environment Variables* → přidej `ADMIN_KEY` = dlouhý náhodný řetězec (např. z generátoru hesel).
-5. **Redeploy:** *Deployments → … → Redeploy*, aby se načetly nové proměnné.
-6. **Test:** vyplň formulář na stránce sám a pak otevři
-   `https://nazev-projektu.vercel.app/api/export?key=TVUJ_ADMIN_KEY`
-   Stáhne se `prihlasky.csv` (středníky + UTF-8, otevře se rovnou v českém Excelu).
+1. **Gmail:** založ účet (třeba `akcnivareni@gmail.com`), zapni dvoufázové ověření a vytvoř **heslo pro aplikace** (Účet Google → Zabezpečení → Hesla aplikací).
+2. **Vercel → Settings → Environment Variables:**
+   - `GMAIL_USER` = celá adresa Gmailu
+   - `GMAIL_APP_PASSWORD` = 16znakové heslo pro aplikace
+   - `CRON_SECRET` = dlouhý náhodný řetězec (Vercel ho posílá cronu, nikdo jiný rozesílání nespustí)
+   - `ADMIN_KEY` = už máš
+   - volitelně `ROZESILANI_OD` = datum prvního pravidelného rozeslání (výchozí `2027-01-08`)
+3. **Redeploy.**
+4. **Test:** přihlas se na webu vlastním e-mailem. Měl by ti hned přijít plán.
+   Ruční test pátečního rozesílání jen pro tebe: `/api/rozeslat?key=ADMIN_KEY&test=tvuj@email.cz`
 
-## Před spuštěním
+## Každý týden (čtvrtek)
 
-- V `index.html` nahraď obě `[CENA]` (cena týdne v ukázce a cena předplatného ve FAQ).
-- Pokud nechceš Lidl jako výchozí obchod, uprav text v hero sekci.
+Přidej do složky `plany/` nový soubor `RRRR-MM-DD.json` (datum = pondělí týdne, od kdy plán platí), zkopíruj strukturu z předchozího a přepiš jídla a nákupní seznam. Commitni a pushni. Celkovou cenu i „z toho v akci“ systém spočítá sám.
 
-## Poznámky
+- Platí vždy **nejnovější soubor, jehož datum už nastalo**. Plán s budoucím datem se nepošle dřív.
+- Kdo už daný plán dostal (i v uvítacím e-mailu), druhý stejný nedostane.
+- **Pozor:** dokud nepřidáš nový plán, noví lidé dostávají ten poslední, i když mu prošly akce.
 
-- Formulář má skryté pole proti robotům a omezenou délku všech polí.
-- Každá přihláška = 1 operace v Blobu, export = 1 operace + 1 čtení na přihlášku. Na desítky přihlášek jsi hluboko v limitech zdarma.
+## Limity
+
+- Gmail pošle zhruba 500 e-mailů denně. Na pilot s desítkami lidí víc než dost.
+- Hobby plán Vercelu je jen na nekomerční použití. Jakmile začneš vybírat peníze, přejdi na Pro.
