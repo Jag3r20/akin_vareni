@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akční vaření – dobré jídlo za cenu z letáku</title>
+<meta name="description" content="Každý pátek jídelníček na 5 večeří a nákupní seznam z aktuálních akcí v Lidlu. Pilot pro Brno, 4 týdny zdarma.">
+<meta property="og:title" content="Akční vaření – dobré jídlo za cenu z letáku">
+<meta property="og:description" content="Plán na týden a nákupní seznam z aktuálních akcí. 4 týdny zdarma.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2A211C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FFD60A'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%231D1D1B'%3EA%3C/text%3E%3Ccircle cx='52' cy='44' r='5' fill='%23D62828'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1D1D1B;--brown:#2A211C;--paper:#F3EFE6;--yellow:#FFD60A;--red:#D62828;--muted:#4A4440;--line:#4A3F38}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--red)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.cond{font-stretch:72%;font-weight:800;letter-spacing:-0.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;font-weight:800;font-size:16px;text-transform:uppercase;text-decoration:none;border-radius:4px;border:0;cursor:pointer;font-family:inherit}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#B71F1F}
+.btn-yellow{background:var(--yellow);color:var(--ink);min-height:46px;padding:0 22px}
+.btn-ghost{border:2px solid var(--paper);color:var(--paper)}.btn-ghost:hover{background:var(--paper);color:var(--brown)}
+header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+.logo{font-size:30px;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:28px;font-size:15px;font-weight:700;text-transform:uppercase}
+nav a{color:var(--ink);text-decoration:none}nav a:hover{color:var(--red)}
+.hero{background:var(--brown);color:var(--paper);border-radius:6px;padding:64px 56px;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero-text{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero h1{margin:0;font-size:clamp(48px,7vw,96px);line-height:.95;color:#fff}
+.hero p{margin:0;font-size:20px;line-height:1.45;max-width:560px;color:#E6DFD3}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.stats{display:flex;flex-wrap:wrap;gap:32px;padding-top:16px;border-top:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:40px;color:var(--yellow);font-stretch:72%;font-weight:800}
+.stats span{font-size:14px;color:#CFC6B8}
+.plan-wrap{flex:1 1 360px;min-width:0;display:flex;justify-content:center;position:relative}
+.plan{width:100%;max-width:400px;background:var(--paper);color:var(--ink);border:3px solid var(--yellow);border-radius:8px;overflow:hidden;transform:rotate(2deg)}
+.plan-head{background:var(--yellow);padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.plan-head .cond{font-size:24px;text-transform:uppercase}
+.plan ul{list-style:none;margin:0;padding:6px 20px}
+.plan li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid #DDD4C4;font-size:16px}
+.plan li:last-child{border-bottom:0}
+.tag{font-size:11px;font-weight:800;color:#fff;background:var(--red);padding:3px 6px;border-radius:3px}
+.plan-foot{background:var(--brown);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.plan-foot .cond{font-size:28px;color:var(--yellow)}
+.sticker{position:absolute;top:-18px;right:8px;background:var(--red);color:#fff;font-size:24px;padding:10px 16px;border-radius:4px;transform:rotate(-8deg);text-transform:uppercase}
+.section{padding-top:96px;padding-bottom:72px;display:flex;flex-direction:column;gap:48px}
+.intro{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between}
+h2.big{margin:0;font-size:clamp(40px,5vw,72px);line-height:.98}
+.intro h2{flex:1 1 520px}
+.intro p{margin:0;flex:0 1 380px;font-size:18px;line-height:1.5;padding-left:24px;border-left:2px solid var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.step{background:#fff;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.step .cond{font-size:56px;color:var(--red);line-height:1}
+.step h3{margin:0;font-size:22px}
+.step p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.split{display:flex;flex-wrap:wrap}
+.split>div{flex:1 1 480px;padding:72px 48px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.split h2{margin:0;font-size:clamp(36px,4vw,56px);line-height:1}
+.split p{margin:0;max-width:440px;font-size:18px;line-height:1.5}
+.y{background:var(--yellow)}.r{background:var(--red);color:#fff}
+.signup{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:56px}
+.signup-text{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.signup-text p{margin:0;font-size:18px;line-height:1.5;max-width:460px}
+.checks{display:flex;flex-direction:column;gap:12px;font-size:17px;margin:0;padding:0;list-style:none}
+.checks li{display:flex;gap:12px;align-items:center}
+.checks li::before{content:"✓";flex:0 0 28px;height:28px;border-radius:14px;background:var(--ink);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+form{flex:1 1 460px;min-width:0;background:#fff;border:3px solid var(--ink);border-radius:8px;box-shadow:8px 8px 0 var(--ink);padding:32px;display:flex;flex-direction:column;gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+input,select{font-family:inherit;font-size:16px;min-height:48px;width:100%;border:2px solid var(--ink);border-radius:10px;padding:0 14px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid var(--yellow);outline-offset:1px}
+label.consent{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;font-size:14px;line-height:1.4}
+label.consent input{width:22px;min-height:22px;height:22px;flex:0 0 22px;margin:0;accent-color:var(--red)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-note{font-size:13px;color:#5C5550;text-align:center}
+.form-error{color:var(--red);font-weight:700;font-size:15px;min-height:1em;margin:0}
+.thanks{display:none;flex-direction:column;gap:14px;align-items:flex-start}
+.thanks h3{margin:0;font-size:40px;line-height:1}
+.thanks p{margin:0;font-size:18px;line-height:1.5}
+form.done .fields{display:none}form.done .thanks{display:flex}
+.faq{background:var(--brown);color:var(--paper)}
+.faq-inner{padding-top:80px;padding-bottom:80px;display:flex;flex-wrap:wrap;gap:48px}
+.faq h2{flex:1 1 300px;color:#fff}
+.faq-list{flex:2 1 520px;min-width:0}
+.faq-item{padding:20px 0;border-bottom:1px solid var(--line)}
+.faq-item:last-child{border-bottom:0}
+.faq-item h3{margin:0 0 6px;font-size:20px;color:var(--yellow)}
+.faq-item p{margin:0;font-size:16px;line-height:1.5;color:#E6DFD3}
+footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:14px;color:#CFC6B8}
+footer .cond{font-size:22px;color:#fff;text-transform:uppercase}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:40px 24px}
+  nav{display:none}
+  .split>div{padding:56px 24px}
+  form{padding:22px;box-shadow:5px 5px 0 var(--ink)}
+  .intro p{padding-left:16px}
+  .plan{transform:none}
+  .plan-head .cond{font-size:19px}
+  .plan-foot .cond{font-size:22px}
+  .sticker{font-size:16px;padding:7px 11px;top:-22px;right:-6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo cond" href="#">Akční vaření<span>.</span></a>
+    <nav>
+      <a href="#jak">Jak to funguje</a>
+      <a href="#prihlaska">Přihláška</a>
+      <a href="#faq">Otázky</a>
+    </nav>
+    <a class="btn btn-yellow" href="#prihlaska">Chci plán zdarma</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <span style="font-size:17px;font-weight:500">Pilotní provoz pro Brno · 4 týdny zdarma</span>
+      <h1 class="cond">Dobré jídlo za cenu z&nbsp;letáku</h1>
+      <p>Každý pátek ti pošlu jídelníček na 5 večeří a hotový nákupní seznam z aktuálních akcí v Lidlu. Ty jen nakoupíš a uvaříš.</p>
+      <div class="row">
+        <a class="btn btn-red" href="#prihlaska">Chci plán zdarma</a>
+        <a class="btn btn-ghost" href="#jak">Jak to funguje</a>
+      </div>
+      <div class="stats">
+        <div><b>5</b><span>večeří na týden</span></div>
+        <div><b>1</b><span>nákup v jednom obchodě</span></div>
+        <div><b>30 min</b><span>max. na vaření</span></div>
+      </div>
+    </div>
+    <div class="plan-wrap" aria-label="Ukázka týdenního plánu">
+      <div class="plan">
+        <div class="plan-head"><span class="cond">Tento týden · Lidl</span></div>
+        <ul>
+          <li><span><b>Po</b> · Kuřecí stehna s bramborem</span><span class="tag">AKCE</span></li>
+          <li><span><b>Út</b> · Čočka na kyselo s vejcem</span></li>
+          <li><span><b>St</b> · Těstoviny s mletým masem</span><span class="tag">AKCE</span></li>
+          <li><span><b>Čt</b> · Zeleninové rizoto</span></li>
+          <li><span><b>Pá</b> · Pečená klobása se zelím</span><span class="tag">AKCE</span></li>
+        </ul>
+        <div class="plan-foot"><span>Celkem za týden<br><span style="font-weight:500;font-size:13px;color:#CFC6B8">4 osoby, 5 večeří</span></span><span class="cond">[CENA] Kč</span></div>
+      </div>
+      <div class="sticker cond" aria-hidden="true">Akce!</div>
+    </div>
+  </section>
+
+  <section id="jak" class="section">
+    <div class="intro">
+      <h2 class="big cond">Týden vyřešený<br>za dvě minuty</h2>
+      <p>Žádné listování letáky, žádné vymýšlení, co uvařit. Recepty stavím na tom, co je zrovna v akci, a suroviny se opakují, aby nic nezbylo.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="cond">01</span><h3>Řekni, kolik vás je</h3><p>Počet lidí, co nejíte a kolik zhruba utratíte. Jeden krátký formulář.</p></div>
+      <div class="step"><span class="cond">02</span><h3>V pátek ti přijde plán</h3><p>5 večeří z aktuálního letáku a nákupní seznam seřazený podle oddělení.</p></div>
+      <div class="step"><span class="cond">03</span><h3>Nakoupíš a vaříš</h3><p>Jeden nákup v jednom obchodě. Každé jídlo do 30 minut.</p></div>
+    </div>
+  </section>
+</div>
+
+<section class="split">
+  <div class="y"><h2 class="cond">Méně přemýšlení,<br>víc večeří</h2><p>Plán máš hotový dřív, než stihneš otevřít leták. Stačí podle něj nakoupit.</p></div>
+  <div class="r"><h2 class="cond">Poctivé jídlo,<br>ceny z akce</h2><p>Žádné těstoviny s kečupem. Normální rodinné večeře z toho, co je tento týden levně.</p></div>
+</section>
+
+<div class="wrap">
+  <section id="prihlaska" class="signup">
+    <div class="signup-text">
+      <h2 class="big cond">4 týdny<br>zdarma</h2>
+      <p>Hledám 20 rodin z Brna, které si to vyzkouší. Po 4 týdnech se rozhodneš, jestli chceš pokračovat. Žádný závazek, žádný spam.</p>
+      <ul class="checks">
+        <li>Plán každý pátek do mailu nebo WhatsAppu</li>
+        <li>Nákupní seznam podle oddělení v obchodě</li>
+        <li>Varianta bez masa nebo pro děti</li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <div class="fields" style="display:flex;flex-direction:column;gap:18px">
+        <div class="grid2">
+          <label>Jméno<input name="jmeno" type="text" autocomplete="given-name" required maxlength="80" placeholder="Jana"></label>
+          <label>E-mail nebo telefon<input name="kontakt" type="text" autocomplete="email" required maxlength="120" placeholder="jana@email.cz"></label>
+          <label>Kolik vás doma je<select name="osob"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5 a víc</option></select></label>
+          <label>Kde nakupuješ<select name="obchod"><option>Lidl</option><option>Kaufland</option><option>Albert</option><option>Rohlík</option><option>Jinde</option></select></label>
+        </div>
+        <label>Co nejíte<input name="nejite" type="text" maxlength="300" placeholder="např. ryby, houby, nic"></label>
+        <label>Kolik týdně utratíte za jídlo<select name="utrata"><option>do 1 500 Kč</option><option>1 500–2 500 Kč</option><option>2 500–3 500 Kč</option><option>víc než 3 500 Kč</option><option>Nevím</option></select></label>
+        <div class="hp" aria-hidden="true"><label>Web<input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent"><input name="souhlas" type="checkbox" required><span>Souhlasím, že moje údaje použiješ jen pro posílání plánu a kontakt během pilotu. Po skončení je smažeš.</span></label>
+        <p class="form-error" id="err" role="alert"></p>
+        <button class="btn btn-red" type="submit" id="submit" style="min-height:56px;font-size:18px;border:3px solid var(--ink)">Chci 4 týdny zdarma</button>
+        <span class="form-note">Ozvu se ti před prvním pátkem.</span>
+      </div>
+      <div class="thanks" role="status">
+        <h3 class="cond">Díky, jsi uvnitř!</h3>
+        <p>Před prvním pátkem se ti ozvu a domluvíme detaily. Mezitím nic dělat nemusíš.</p>
+      </div>
+    </form>
+  </section>
+</div>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="faq-inner">
+      <h2 class="big cond">Časté<br>otázky</h2>
+      <div class="faq-list">
+        <div class="faq-item"><h3>Kolik to stojí?</h3><p>První 4 týdny zdarma. Potom [CENA] Kč měsíčně, pokud budeš chtít pokračovat.</p></div>
+        <div class="faq-item"><h3>Jsou recepty složité?</h3><p>Ne. Běžné suroviny, každé jídlo do 30 minut a postup na pár řádků.</p></div>
+        <div class="faq-item"><h3>Proč jen jeden obchod?</h3><p>Protože do tří obchodů nikdo nepojede. Vybereš si ten, kam chodíš, a celý nákup uděláš tam.</p></div>
+      </div>
+    </div>
+    <footer>
+      <span class="cond">Akční vaření<span style="color:var(--red)">.</span></span>
+      <span>Pilotní projekt · Brno · 2026</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var err = document.getElementById('err');
+  var btn = document.getElementById('submit');
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    err.textContent = '';
+    var f = form.elements;
+    if (!f.jmeno.value.trim() || !f.kontakt.value.trim()) { err.textContent = 'Vyplň jméno a e-mail nebo telefon.'; return; }
+    if (!f.souhlas.checked) { err.textContent = 'Potvrď prosím souhlas se zpracováním údajů.'; return; }
+    var data = {
+      jmeno: f.jmeno.value, kontakt: f.kontakt.value, osob: f.osob.value, obchod: f.obchod.value,
+      nejite: f.nejite.value, utrata: f.utrata.value, web: f.web.value, souhlas: f.souhlas.checked
+    };
+    btn.disabled = true; btn.textContent = 'Odesílám…';
+    try {
+      var r = await fetch('/api/prihlaska', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      var j = await r.json().catch(function () { return {}; });
+      if (!r.ok || !j.ok) throw new Error(j.error || 'Nepodařilo se odeslat.');
+      form.classList.add('done');
+    } catch (x) {
+      err.textContent = x.message || 'Nepodařilo se odeslat. Zkus to prosím znovu.';
+      btn.disabled = false; btn.textContent = 'Chci 4 týdny zdarma';
+    }
+  });
+})();
+</script>
+</body>
+</html>
